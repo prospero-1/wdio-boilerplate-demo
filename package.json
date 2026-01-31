@@ -1,0 +1,50 @@
+{
+  "name": "wdio-boilerplate-test-automation",
+  "version": "1.0.0",
+  "description": "Automated tests for web and mobile app with BrowserStack integration",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test:web:local": "wdio run ./config/wdio.conf.js --spec ./test/specs/web/**/*.js",
+    "test:web:watch": "cross-env HEADLESS=false wdio run ./config/wdio.conf.js --spec ./test/specs/web/**/*.js",
+    "test:web:headless": "cross-env HEADLESS=true wdio run ./config/wdio.conf.js --spec ./test/specs/web/**/*.js",
+    "test:mobile:local": "wdio run ./config/wdio.conf.js --spec ./test/specs/mobile/**/*.js",
+    "test:web:browserstack": "wdio run ./config/wdio.browserstack.conf.js --spec ./test/specs/web/login.test.js",
+    "test:mobile:browserstack": "wdio run ./config/wdio.browserstack.mobile.conf.js --spec ./test/specs/mobile/login.test.js",
+    "test:all:browserstack": "npm run test:web:browserstack && npm run test:mobile:browserstack",
+    "report:html": "node scripts/open-report.js",
+    "report:dashboard": "node scripts/generate-dashboard.js && start test-reports/dashboard.html",
+    "report:generate": "allure generate allure-results --clean -o allure-report",
+    "report:open": "allure open allure-report",
+    "report:serve": "allure serve allure-results",
+    "postinstall": "npm update browserstack-node-sdk",
+    "report:html-browserstack": "browserstack-node-sdk node scripts/open-report.js"
+  },
+  "keywords": [
+    "webdriverio",
+    "appium",
+    "browserstack",
+    "automation",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@wdio/allure-reporter": "^8.43.0",
+    "@wdio/browserstack-service": "^8.40.3",
+    "@wdio/cli": "^8.40.6",
+    "@wdio/junit-reporter": "^8.43.0",
+    "@wdio/local-runner": "^8.40.6",
+    "@wdio/mocha-framework": "^8.40.3",
+    "@wdio/spec-reporter": "^8.40.3",
+    "allure-commandline": "^2.36.0",
+    "appium": "^2.11.5",
+    "appium-uiautomator2-driver": "^3.8.2",
+    "appium-xcuitest-driver": "^7.25.6",
+    "browserstack-node-sdk": "^1.49.3",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "ts-node": "^10.9.2",
+    "wdio-html-nice-reporter": "^8.1.7"
+  }
+}

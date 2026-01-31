@@ -1,0 +1,17 @@
+node_modules/
+allure-results/
+allure-report/
+test-reports/junit/
+test-reports/html/*.json
+errorShots/
+*.log
+.env
+.DS_Store
+package-lock.json
+
+# Keep HTML reports for history (optional - uncomment to ignore all reports)
+# test-reports/html/*.html
+
+# Mobile app binaries
+apps/*.apk
+apps/*.ipa
